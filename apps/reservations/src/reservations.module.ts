@@ -9,7 +9,8 @@ import Joi from 'joi';
     ConfigModule.forRoot({
       isGlobal:true,
       validationSchema: Joi.object({
-        PORT: Joi.number().required()
+        PORT: Joi.number().required(),
+        MONGODB_URI: Joi.string().required()
       })
     })
   ],
