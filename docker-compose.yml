@@ -25,3 +25,9 @@ services:
     volumes:
       - .:/user/src/app/
       - /user/src/app/node_modules    
+  mongo:
+    image: mongo
+    volumes:
+      - mongodb_data:/data/db
+volumes:
+  mongodb_data:
