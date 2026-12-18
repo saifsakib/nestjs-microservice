@@ -3,7 +3,7 @@ import { ReservationsService } from './reservations.service.js';
 import { ReservationsController } from './reservations.controller.js';
 import { ConfigModule } from '@nestjs/config';
 import Joi from 'joi';
-import { DatabaseModule } from '@app/common';
+import { DatabaseModule, LoggerModule } from '@app/common';
 import { ReservationsDocument, ReservationsSchema } from './reservations.schema.js';
 
 @Module({
@@ -19,6 +19,7 @@ import { ReservationsDocument, ReservationsSchema } from './reservations.schema.
     DatabaseModule.forFeature([
       {name:ReservationsDocument.name,schema:ReservationsSchema}
     ]),
+    LoggerModule
   ],
   controllers: [ReservationsController],
   providers: [

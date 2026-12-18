@@ -4,6 +4,7 @@ import { AuthService } from './auth.service.js';
 import { UsersModule } from './users/users.module.js';
 import { ConfigModule } from '@nestjs/config';
 import Joi from 'joi';
+import { LoggerModule } from '@app/common';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -13,7 +14,9 @@ import Joi from 'joi';
         MONGODB_URI: Joi.string().required()
       })
     }),
-    UsersModule
+    UsersModule,
+    LoggerModule,
+    
   ],
   controllers: [AuthController],
   providers: [AuthService],
