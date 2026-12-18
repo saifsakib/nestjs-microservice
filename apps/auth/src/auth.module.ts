@@ -2,9 +2,19 @@ import { Module } from '@nestjs/common';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { UsersModule } from './users/users.module.js';
+import { ConfigModule } from '@nestjs/config';
+import Joi from 'joi';
 
 @Module({
-  imports: [UsersModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal:true,
+      validationSchema: Joi.object({
+        PORT: Joi.number().required()
+      })
+    }),
+    UsersModule
+  ],
   controllers: [AuthController],
   providers: [AuthService],
 })
