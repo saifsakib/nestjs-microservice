@@ -15,11 +15,14 @@ import { ReservationsDocument, ReservationsSchema } from './reservations.schema.
         MONGODB_URI: Joi.string().required()
       })
     }),
+    DatabaseModule,
     DatabaseModule.forFeature([
       {name:ReservationsDocument.name,schema:ReservationsSchema}
     ]),
   ],
   controllers: [ReservationsController],
-  providers: [ReservationsService],
+  providers: [
+    ReservationsService,
+  ],
 })
 export class ReservationsModule {}
