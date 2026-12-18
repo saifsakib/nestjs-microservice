@@ -37,7 +37,10 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
     }
 
     async findOneAndUpdate(filterQuery:QueryFilter<TDocument>,updateQuery:UpdateQuery<TDocument>):Promise<TDocument>{
-        const document = await this.model.findOneAndUpdate(filterQuery,updateQuery,{returnDocument:'after'}).lean<TDocument>(true)
+        const document = await this.model
+        .findOneAndUpdate(filterQuery,updateQuery,{returnDocument:'after'})
+        .lean<TDocument>(true);
+        
         if (!document) {
            throw new NotFoundException("Document Not Found") 
         }
