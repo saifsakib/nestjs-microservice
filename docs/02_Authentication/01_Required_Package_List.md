@@ -10,3 +10,5 @@
 8. @types/passport-jwt
 9. class-validator
 10. class-transformer
+11. bcryptjs
+12. @types/bcryptjs
