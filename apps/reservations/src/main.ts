@@ -3,6 +3,7 @@ import { ReservationsModule } from './reservations.module.js';
 import { ConfigService } from '@nestjs/config';
 import { Logger } from 'nestjs-pino';
 import { ValidationPipe } from '@nestjs/common';
+import cookieParser from "cookie-parser"
 
 async function bootstrap() {
   const app = await NestFactory.create(ReservationsModule);
@@ -10,6 +11,7 @@ async function bootstrap() {
     whitelist:true,
     forbidNonWhitelisted:true
   }));
+  app.use(cookieParser())
   app.useLogger(app.get(Logger))
   const configService = app.get(ConfigService);
   const PORT = configService.get("PORT");
