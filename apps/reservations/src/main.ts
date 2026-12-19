@@ -7,7 +7,7 @@ import cookieParser from "cookie-parser"
 
 async function bootstrap() {
   const app = await NestFactory.create(ReservationsModule);
-  app.use(new ValidationPipe({
+  app.useGlobalPipes(new ValidationPipe({
     whitelist:true,
     forbidNonWhitelisted:true
   }));
