@@ -12,3 +12,4 @@
 10. class-transformer
 11. bcryptjs
 12. @types/bcryptjs
+13. express
