@@ -6,6 +6,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import Joi from 'joi';
 import { LoggerModule } from '@app/common';
 import { JwtModule } from '@nestjs/jwt';
+import { LocalStrategy } from './strategies/local.strategy.js';
+import { JwtStrategy } from './strategies/jwt.strategy.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -33,6 +35,10 @@ import { JwtModule } from '@nestjs/jwt';
     
   ],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [
+    AuthService,
+    LocalStrategy,
+    JwtStrategy
+  ],
 })
 export class AuthModule {}

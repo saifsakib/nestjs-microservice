@@ -1,26 +1,68 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable, InternalServerErrorException, NotFoundException, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
-import { UpdateUserDto } from './dto/update-user.dto.js';
-
+import { UsersRepository } from './users.repository.js';
+import bcryptjs from "bcryptjs"
+import { UsersDocument } from './users.schema.js';
+import { GetUserDto } from './dto/get-user.dto.js';
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  constructor(
+    private readonly usersRepository:UsersRepository
+  ){}
+
+  async validateCreateUserDto(createUserDto:CreateUserDto){
+    try {
+      await this.usersRepository.findOne({email:createUserDto.email});
+    } catch (error) {
+      return
+    }
+    throw new UnprocessableEntityException("Email already in use")
   }
 
-  findAll() {
-    return `This action returns all users`;
+  async create(createUserDto: CreateUserDto):Promise<GetUserDto> {
+    await this.validateCreateUserDto(createUserDto)
+    const user = await this.usersRepository.create({
+      ...createUserDto,
+      password: await bcryptjs.hash(createUserDto.password,10)
+    });
+    return {
+      userId: user._id.toHexString(),
+      email: user.email
+    };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async verifyUser(email:string, password:string):Promise<GetUserDto>{
+    try {
+      const user =await this.usersRepository.findOne({email});
+      if (!user) {
+        throw new NotFoundException("User not found")
+      }
+
+      const isValidPassword = bcryptjs.compare(password,user.password);
+      if (!isValidPassword) {
+        throw new UnauthorizedException("Password does not match")
+      }
+
+      return {
+        userId:user.email,
+        email:user.email
+      };
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      throw new InternalServerErrorException('Something went wrong');
+    }
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async getUser(payload:GetUserDto):Promise<GetUserDto>{
+    const user =await this.usersRepository.findOne({_id:payload.userId});
+    if (!user) {
+      throw new UnauthorizedException("User not found")
+    }
+    return {
+      userId:user.email,
+      email:user.email
+    };
   }
 }
